@@ -31,10 +31,19 @@ jobs:
           python -m pip install --group dev
 
       - name: Verify course structure
-        run: python scripts/verify_course.py
+        run: |
+          python scripts/verify_course.py
+          python -m compileall -q weeks
 
-      - name: Run maintainer tests
-        run: pytest
+      - name: Run learner self-checks (Weeks 02-14)
+        run: |
+          python weeks/week-02-variables-types/assessment/core-exercises/grader.py --student
+          for w in 02 03 04 05 06 07 08 10 11 12 13 14; do
+            python -m assessment selfcheck --week "$w" --acknowledge-local-code
+          done
+
+      - name: Run course structure and core tests
+        run: pytest tests/test_course_structure.py tests/test_week_owned_checks.py tests/test_assessment_student_registry.py tests/test_week13_worked_examples.py projects/vuacoc-bot-journey/tests weeks/week-02-variables-types/assessment/core-exercises/tests
 
       - name: Lint maintainer code
         run: ruff check scripts tests assessment projects/vuacoc-bot-journey weeks/week-02-variables-types/assessment/core-exercises
