@@ -7,10 +7,14 @@ abc, -1, 6, rỗng -> "Dữ liệu không hợp lệ".
 
 raw = input("Bắt đầu (0..5): ").strip()
 
-# TODO 1: kiểm raw.isdigit() trước khi int(raw).
-# TODO 2: kiểm 0 <= remaining <= 5, nếu sai từ chối ngay.
-# TODO 3: nếu hợp lệ, while remaining > 0:
-#             print(f"Còn: {remaining}")
-#             remaining -= 1
-# TODO 4: chỉ in "Kết thúc" khi dữ liệu hợp lệ.
-print("TODO Lab 02: chưa hoàn thiện")
+if not (raw.isascii() and raw.isdigit()):
+    print("Dữ liệu không hợp lệ")
+else:
+    remaining = int(raw)
+    if 0 <= remaining <= 5:
+        while remaining > 0:
+            print(f"Còn: {remaining}")
+            remaining -= 1
+        print("Kết thúc")
+    else:
+        print("Dữ liệu không hợp lệ")

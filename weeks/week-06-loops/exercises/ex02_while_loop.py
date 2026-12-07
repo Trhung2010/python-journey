@@ -2,7 +2,15 @@
 
 remaining = 5
 
-# TODO: count down to 1 and update remaining on every pass.
-# TODO: loop through 1..10, skip multiples of 3 and stop after 8.
+while remaining >= 1:
+    print(remaining)
+    remaining -= 1
+
+for number in range(1, 11):
+    if number % 3 == 0:
+        continue
+    if number > 8:
+        break
+    print(number)
 
 print(remaining)

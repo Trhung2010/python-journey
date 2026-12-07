@@ -12,7 +12,10 @@ Nếu chỉ nhập khoảng trắng: Từ khóa không được rỗng.
 
 keyword = input("Từ khóa: ").strip()
 
-# TODO 1: nếu keyword rỗng, in "Từ khóa không được rỗng".
-# TODO 2: ngược lại in ký tự đầu [0], cuối [-1], đảo [::-1].
-# TODO 3: in len(keyword) bằng f-string.
-print("TODO Lab 01: chưa hoàn thành")
+if not keyword:
+    print("Từ khóa không được rỗng")
+else:
+    print(f"Đầu: {keyword[0]}")
+    print(f"Cuối: {keyword[-1]}")
+    print(f"Đảo: {keyword[::-1]}")
+    print(f"Độ dài: {len(keyword)}")

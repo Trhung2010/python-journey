@@ -12,25 +12,42 @@ ACTIONS = {"left", "right", "wait"}
 
 def validate_state(state: dict[str, object]) -> bool:
     """Kiểm keys bắt buộc, kiểu int (không bool), giới hạn 0..4."""
-    # TODO: position và goal phải tồn tại; đúng type và range.
-    # TODO: opponent_position nếu có phải là int 0..4; nếu vắng mặt thì OK.
-    raise NotImplementedError("Hoàn thành validate_state")
+    if not isinstance(state, dict):
+        return False
+    position = state.get("position")
+    goal = state.get("goal")
+    if type(position) is not int or not 0 <= position <= 4:
+        return False
+    if type(goal) is not int or not 0 <= goal <= 4:
+        return False
+    if "opponent_position" in state:
+        opponent = state["opponent_position"]
+        if type(opponent) is not int or not 0 <= opponent <= 4:
+            return False
+    return True
 
 
 def choose_action(state: dict[str, object]) -> str:
     """Trả action thuộc ACTIONS, không sửa state; invalid -> wait."""
-    # TODO: gọi validate_state trước; invalid hoặc đã tại goal -> wait.
-    # TODO: nếu đối thủ cách <=1 vị trí -> wait.
-    # TODO: chưa đạt goal thì đi right/left phù hợp.
-    raise NotImplementedError("Hoàn thành choose_action")
+    if not validate_state(state):
+        return "wait"
+    position = state["position"]
+    goal = state["goal"]
+    opponent = state.get("opponent_position")
+    assert type(position) is int and type(goal) is int
+    if position == goal:
+        return "wait"
+    if type(opponent) is int and abs(opponent - position) <= 1:
+        return "wait"
+    return "right" if position < goal else "left"
 
 
 def explain_decision(state: dict[str, object]) -> str:
     """Trả thông báo rõ nếu invalid; otherwise giải thích position/goal/action."""
-    # TODO: invalid -> "State không hợp lệ".
-    # TODO: gọi choose_action(state) và trả:
-    # f"position={position}, goal={goal}, action={action}"
-    raise NotImplementedError("Hoàn thành explain_decision")
+    if not validate_state(state):
+        return "State không hợp lệ"
+    action = choose_action(state)
+    return f"position={state['position']}, goal={state['goal']}, action={action}"
 
 
 if __name__ == "__main__":

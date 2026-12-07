@@ -8,15 +8,23 @@ Không sửa list/set nguồn; empty input cũng phải chạy.
 
 def compare_skills(first: set[str], second: set[str]) -> dict[str, set[str]]:
     """Trả common, only_first, only_second, all dưới dạng set."""
-    # TODO: dùng &, -, | rồi return dict đủ bốn key.
-    raise NotImplementedError("Hoàn thành compare_skills")
+    return {
+        "common": first & second,
+        "only_first": first - second,
+        "only_second": second - first,
+        "all": first | second,
+    }
 
 
 def unique_in_order(items: list[str]) -> list[str]:
     """Loại trùng nhưng giữ thứ tự xuất hiện đầu tiên."""
-    # TODO: một set seen và một list result; duyệt từng item.
-    # Không dùng list(set(items)): thứ tự không được bảo đảm.
-    raise NotImplementedError("Hoàn thành unique_in_order")
+    seen: set[str] = set()
+    result: list[str] = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
 
 
 if __name__ == "__main__":

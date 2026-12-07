@@ -10,9 +10,11 @@ Chuỗi rỗng -> "Câu không được rỗng".
 
 sentence = input("Câu: ")
 
-# TODO 1: dùng .lower().split() để tạo list từ.
-# TODO 2: nếu list rỗng -> in "Câu không được rỗng".
-# TODO 3: nếu có từ, dùng " ".join(words) rồi in ba dòng yêu cầu.
-# Dùng words.count("python"), KHÔNG dùng sentence.count("python"):
-# 'pythonic' không phải từ 'python'.
-print("TODO Lab 02: chưa hoàn thành")
+words = sentence.lower().split()
+if not words:
+    print("Câu không được rỗng")
+else:
+    normalized = " ".join(words)
+    print(f"Chuẩn hóa: {normalized}")
+    print(f"Số từ: {len(words)}")
+    print(f"Từ python: {words.count('python')}")

@@ -3,21 +3,34 @@
 
 def calculate_average(student: dict[str, object]) -> float:
     """Return the average of the student's scores."""
-    # TODO: read the nested scores list and handle an empty list.
-    return 0.0
+    scores = student.get("scores", [])
+    if not isinstance(scores, list) or not scores:
+        return 0.0
+    return sum(float(score) for score in scores) / len(scores)
 
 
 def classify_student(average: float) -> str:
     """Return an explainable classification from an average."""
-    # TODO: define a small set of ordered thresholds.
-    return "Chưa xếp loại"
+    if average >= 8.0:
+        return "Giỏi"
+    if average >= 6.5:
+        return "Khá"
+    if average >= 5.0:
+        return "Trung bình"
+    return "Cần cố gắng"
 
 
 def find_student(
     students: list[dict[str, object]], query: str
 ) -> dict[str, object] | None:
     """Return the first case-insensitive name match."""
-    # TODO: iterate through caller-owned data; avoid a global students list.
+    target = query.strip().lower()
+    if not target:
+        return None
+    for student in students:
+        name = student.get("name")
+        if isinstance(name, str) and name.strip().lower() == target:
+            return student
     return None
 
 

@@ -8,12 +8,16 @@ Always append "attempt:<raw>" in finally, even if TypeError propagates.
 
 def valid_score(raw: str, audit: list[str]) -> int | None:
     """Parse score and record events in a caller-owned list."""
-    # TODO: try score = int(raw)
-    # TODO: except ValueError: audit.append("invalid"); return None
-    # TODO: else: audit.append("converted"); check 0..10, return int/None
-    # TODO: finally: audit.append(f"attempt:{raw!r}")
-    # Do NOT catch TypeError, and do NOT return from finally.
-    raise NotImplementedError("Hoàn thiện valid_score")
+    try:
+        score = int(raw)
+    except ValueError:
+        audit.append("invalid")
+        return None
+    else:
+        audit.append("converted")
+        return score if 0 <= score <= 10 else None
+    finally:
+        audit.append(f"attempt:{raw!r}")
 
 
 if __name__ == "__main__":

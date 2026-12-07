@@ -7,15 +7,16 @@ Không dùng biến global để giữ danh sách.
 
 def add_note(notes: list[str], text: str) -> bool:
     """Strip và thêm nếu nội dung không rỗng; trả True nếu đã thêm."""
-    # TODO: stripped = text.strip(), nếu rỗng trả False;
-    #       notes.append(stripped), return True.
-    raise NotImplementedError("Hoàn thành add_note")
+    stripped = text.strip()
+    if not stripped:
+        return False
+    notes.append(stripped)
+    return True
 
 
 def count_notes(notes: list[str]) -> int:
     """Đếm số ghi chú được caller truyền vào."""
-    # TODO: return len(notes), không đọc global state.
-    raise NotImplementedError("Hoàn thành count_notes")
+    return len(notes)
 
 
 def search_notes(notes: list[str], keyword: str) -> list[str]:
@@ -23,9 +24,14 @@ def search_notes(notes: list[str], keyword: str) -> list[str]:
 
     Nếu keyword chỉ có khoảng trắng, trả [] và không sửa notes.
     """
-    # TODO: dùng keyword.strip().lower() và loop for đơn giản;
-    #       tạo result local rồi return result.
-    raise NotImplementedError("Hoàn thành search_notes")
+    normalized = keyword.strip().lower()
+    if not normalized:
+        return []
+    result: list[str] = []
+    for note in notes:
+        if normalized in note.lower():
+            result.append(note)
+    return result
 
 
 if __name__ == "__main__":

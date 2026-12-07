@@ -9,8 +9,7 @@ import re
 
 code = input("Mã vé: ").strip()
 
-# TODO 1: dùng re.fullmatch(r"EV-[0-9]{3}", code).
-# TODO 2: nếu match -> in "Mã hợp lệ: <code>".
-# TODO 3: nếu không -> in "Mã không hợp lệ".
-# Không dùng re.search vì search có thể chấp nhận thêm chữ ở hai đầu.
-print("TODO Lab 03: chưa hoàn thành")
+if re.fullmatch(r"EV-[0-9]{3}", code):
+    print(f"Mã hợp lệ: {code}")
+else:
+    print("Mã không hợp lệ")

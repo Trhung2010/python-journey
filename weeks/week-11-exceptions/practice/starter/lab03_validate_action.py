@@ -8,10 +8,9 @@ ACTIONS = {"left", "right", "wait"}
 
 def validate_action(action: str) -> str:
     """Return the legal action, or raise ValueError with bad value."""
-    # TODO: if type(action) is not str or action not in ACTIONS:
-    #           raise ValueError(...) include repr(action).
-    # TODO: return action only when valid.
-    raise NotImplementedError("Hoàn thiện validate_action")
+    if type(action) is not str or action not in ACTIONS:
+        raise ValueError(f"Hành động không hợp lệ: {action!r}")
+    return action
 
 
 if __name__ == "__main__":

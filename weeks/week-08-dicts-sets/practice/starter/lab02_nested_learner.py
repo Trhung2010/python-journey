@@ -9,13 +9,31 @@ Thiếu name/scores, scores rỗng/sai kiểu -> "Dữ liệu không hợp lệ"
 
 def summarize_learner(learner: dict[str, object]) -> str:
     """Tạo báo cáo; không được sửa bất kỳ dữ liệu đầu vào nào."""
-    # TODO 1: kiểm name là str không rỗng sau strip; scores là list không rỗng.
-    # TODO 2: mọi điểm phải là int (không bool), từ 0 đến 10.
-    # TODO 3: progress là optional; nếu có, yêu cầu dict và week int 1..15.
-    #         progress không có week -> "tuần chưa rõ".
-    # TODO 4: trung bình theo sum / len, f-string 1 chữ số thập phân.
-    # TODO 5: thiếu hoặc sai field bắt buộc/field tùy chọn có mặt -> từ chối.
-    raise NotImplementedError("Hoàn thành summarize_learner")
+    if not isinstance(learner, dict):
+        return "Dữ liệu không hợp lệ"
+
+    name = learner.get("name")
+    scores = learner.get("scores")
+    if type(name) is not str or not name.strip():
+        return "Dữ liệu không hợp lệ"
+    if not isinstance(scores, list) or not scores:
+        return "Dữ liệu không hợp lệ"
+    if not all(type(score) is int and 0 <= score <= 10 for score in scores):
+        return "Dữ liệu không hợp lệ"
+
+    week_label = "tuần chưa rõ"
+    if "progress" in learner:
+        progress = learner["progress"]
+        if not isinstance(progress, dict):
+            return "Dữ liệu không hợp lệ"
+        if "week" in progress:
+            week = progress["week"]
+            if type(week) is not int or not 1 <= week <= 15:
+                return "Dữ liệu không hợp lệ"
+            week_label = f"tuần {week}"
+
+    avg = sum(scores) / len(scores)
+    return f"{name.strip()}: trung bình {avg:.1f}, {week_label}"
 
 
 if __name__ == "__main__":

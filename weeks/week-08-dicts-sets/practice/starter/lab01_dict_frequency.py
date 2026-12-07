@@ -8,15 +8,19 @@ update_score({"dict": 7}, "dict", 9) -> {"dict": 9}
 
 def count_words(text: str) -> dict[str, int]:
     """Đếm các từ lowercase, tách bằng whitespace; text rỗng trả {}."""
-    # TODO: loop text.lower().split(); dùng counts.get(word, 0) + 1.
-    raise NotImplementedError("Hoàn thành count_words")
+    counts: dict[str, int] = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
 
 
 def update_score(scores: dict[str, int], topic: str, score: int) -> dict[str, int]:
     """Trả dict MỚI với điểm đã thay, không sửa scores của caller."""
-    # TODO: kiểm type(score) is int và 0 <= score <= 10.
-    # TODO: sai -> raise ValueError; đúng -> scores.copy(), cập nhật, return.
-    raise NotImplementedError("Hoàn thành update_score")
+    if type(score) is not int or not 0 <= score <= 10:
+        raise ValueError("Điểm phải là số nguyên từ 0 đến 10")
+    updated = scores.copy()
+    updated[topic] = score
+    return updated
 
 
 if __name__ == "__main__":

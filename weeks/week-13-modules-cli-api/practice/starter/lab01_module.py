@@ -8,9 +8,12 @@ Bài tập:
 """
 
 
+from practice.study_core import status_for_score
+
+
 def describe_score(score: int | float) -> str:
-    """TODO: gọi hàm từ module khác và trả kết quả dạng string."""
-    return "TODO Lab 1: chưa viết mô tả điểm"
+    """Trả về chuỗi mô tả điểm dựa trên status_for_score."""
+    return f"Điểm {score}: {status_for_score(score)}"
 
 
 def main() -> None:

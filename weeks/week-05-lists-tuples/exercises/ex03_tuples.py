@@ -2,15 +2,14 @@
 
 coordinate = (3, 7)
 
-# TODO: unpack coordinate into x and y.
-x = 0
-y = 0
+x, y = coordinate
 
-# TODO: pack name, age and topic into one profile tuple, then unpack it.
-profile: tuple[str, int, str] = ("", 0, "")
+name, age, topic = ("An", 20, "Python")
+profile: tuple[str, int, str] = (name, age, topic)
+unpacked_name, unpacked_age, unpacked_topic = profile
 
-# TODO: swap left and right using unpacking.
 left = "A"
 right = "B"
+left, right = right, left
 
-print(x, y, profile, left, right)
+print(x, y, profile, unpacked_name, unpacked_age, unpacked_topic, left, right)

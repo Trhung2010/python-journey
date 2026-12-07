@@ -8,10 +8,15 @@ def read_score(path: Path) -> int | None:
 
     Keep other errors visible (e.g. path is the wrong object type).
     """
-    # TODO: try path.read_text(encoding="utf-8"), except FileNotFoundError.
-    # TODO: try int(text), except ValueError.
-    # TODO: validate score 0..10, otherwise None.
-    raise NotImplementedError("Hoàn thiện read_score")
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
+    try:
+        score = int(text)
+    except ValueError:
+        return None
+    return score if 0 <= score <= 10 else None
 
 
 if __name__ == "__main__":

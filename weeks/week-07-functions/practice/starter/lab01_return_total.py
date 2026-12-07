@@ -9,10 +9,11 @@ Học theo PRACTICE/README.md trước khi mở solutions.
 
 def calculate_total(price: int, quantity: int, shipping: int = 0) -> int:
     """Trả về thành tiền (VND) khi dữ liệu hợp lệ; ngược lại raise ValueError."""
-    # TODO: kiểm type(value) is int để bool không lọt qua;
-    #       price >= 0, quantity > 0, shipping >= 0.
-    # TODO: return price * quantity + shipping, KHÔNG print ở đây.
-    raise NotImplementedError("Hoàn thành Lab 01")
+    if type(price) is not int or type(quantity) is not int or type(shipping) is not int:
+        raise ValueError("price, quantity và shipping phải là int")
+    if price < 0 or quantity <= 0 or shipping < 0:
+        raise ValueError("price >= 0, quantity > 0 và shipping >= 0")
+    return price * quantity + shipping
 
 
 if __name__ == "__main__":

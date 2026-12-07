@@ -8,11 +8,15 @@ Action: stop nếu minutes=0; review nếu confused; còn lại practice.
 
 def choose_study_action(minutes: int, confused: bool) -> str:
     """Trả stop/review/practice ổn định; invalid input -> ValueError."""
-    # TODO 1: kiểm type(minutes) is int, phạm vi 0..60;
-    #         type(confused) is bool. Không tin chỉ vào type hints.
-    # TODO 2: minutes == 0 => "stop" trước, kể cả confused=True.
-    # TODO 3: confused => "review"; còn lại => "practice".
-    raise NotImplementedError("Hoàn thành decision function")
+    if type(minutes) is not int or not 0 <= minutes <= 60:
+        raise ValueError("minutes phải là int trong khoảng 0..60")
+    if type(confused) is not bool:
+        raise ValueError("confused phải là bool")
+    if minutes == 0:
+        return "stop"
+    if confused:
+        return "review"
+    return "practice"
 
 
 if __name__ == "__main__":

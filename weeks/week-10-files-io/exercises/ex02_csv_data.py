@@ -6,7 +6,12 @@ from pathlib import Path
 WEEK_ROOT = Path(__file__).resolve().parents[1]
 path = WEEK_ROOT / ".learner-output" / "match_summary.csv"
 rows = [{"bot": "student", "wins": 2}, {"bot": "wait", "wins": 0}]
-# TODO: tạo thư mục cha trước khi mở file.
-# TODO: ghi header và rows bằng csv.DictWriter.
-# TODO: tải rows bằng csv.DictReader rồi in kết quả.
-print(csv.__name__, path, rows)
+path.parent.mkdir(parents=True, exist_ok=True)
+with path.open("w", newline="", encoding="utf-8") as handle:
+    writer = csv.DictWriter(handle, fieldnames=["bot", "wins"])
+    writer.writeheader()
+    writer.writerows(rows)
+
+with path.open("r", newline="", encoding="utf-8") as handle:
+    loaded = list(csv.DictReader(handle))
+print(loaded)

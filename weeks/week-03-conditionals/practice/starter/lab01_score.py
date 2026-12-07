@@ -7,8 +7,15 @@ Dữ liệu sai: "Điểm không hợp lệ".
 
 score_text = input("Điểm: ").strip()
 
-# TODO 1: kiểm score_text gồm chữ số trước khi int().
-# TODO 2: kiểm điểm từ 0 đến 10.
-# TODO 3: if/elif/else từ ngưỡng cao xuống ngưỡng thấp.
-# TODO 4: chỉ in đúng một kết quả, không báo thành công cho input sai.
-print("TODO Lab 01: cần xếp loại điểm")
+if not (score_text.isascii() and score_text.isdigit()):
+    print("Điểm không hợp lệ")
+else:
+    score = int(score_text)
+    if score < 0 or score > 10:
+        print("Điểm không hợp lệ")
+    elif score >= 8:
+        print("Giỏi")
+    elif score >= 5:
+        print("Đạt")
+    else:
+        print("Cần luyện tập")

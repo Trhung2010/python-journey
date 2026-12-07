@@ -5,16 +5,22 @@ LOCAL_ACTIONS = {"left", "right", "wait"}
 
 def choose_action(state: dict[str, int]) -> str:
     """Return a safe action while the learner implements 2–4 rules."""
-    # TODO: read position, goal and optional opponent_position.
-    # TODO: handle the goal boundary before movement rules.
-    # TODO: return only left, right or wait.
-    return "wait"
+    position = state["position"]
+    goal = state["goal"]
+    opponent = state.get("opponent_position")
+    if position == goal:
+        return "wait"
+    if opponent is not None and abs(opponent - position) <= 1:
+        return "wait"
+    return "right" if position < goal else "left"
 
 
 def explain_action(state: dict[str, int], action: str) -> str:
     """Explain which observed state values led to an action."""
-    # TODO: improve this explanation with the fields your rules use.
-    return f"state={state}, action={action}"
+    return (
+        f"position={state.get('position')}, goal={state.get('goal')}, "
+        f"opponent={state.get('opponent_position')}, action={action}"
+    )
 
 
 def main() -> None:

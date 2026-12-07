@@ -10,9 +10,20 @@ amount_text = input("Tổng tiền VND: ").strip()
 member_text = input("Thành viên (y/n): ").strip().lower()
 express_text = input("Giao nhanh (y/n): ").strip().lower()
 
-# TODO 1: kiểm số nguyên không âm và hai giá trị y/n.
-# TODO 2: is_member và is_express là bool, không so sánh bool("n").
-# TODO 3: đặt ngoặc cho điều kiện miễn phí.
-# TODO 4: ưu tiên miễn phí TRƯỚC khi xét giao nhanh.
-# TODO 5: in "Phí giao hàng: 0 VND" hoặc "30,000 VND" / "50,000 VND".
-print("TODO Lab 03: cần tính phí giao hàng")
+if (
+    not (amount_text.isascii() and amount_text.isdigit())
+    or member_text not in ("y", "n")
+    or express_text not in ("y", "n")
+):
+    print("Dữ liệu không hợp lệ")
+else:
+    amount = int(amount_text)
+    is_member = member_text == "y"
+    is_express = express_text == "y"
+    if amount >= 200_000 or (is_member and amount >= 100_000):
+        fee = 0
+    elif is_express:
+        fee = 50_000
+    else:
+        fee = 30_000
+    print(f"Phí giao hàng: {fee:,} VND")
