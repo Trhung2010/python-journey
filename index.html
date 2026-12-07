@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Python Journey — Tổng hợp bài làm Tuần 01–14</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fc;
+      --card: #ffffff;
+      --ink: #13223b;
+      --muted: #54657d;
+      --line: #dce5f2;
+      --primary: #2052c4;
+      --primary-soft: #eaf0ff;
+      --good: #126b4b;
+      --good-soft: #e6f6ef;
+      --info: #1e40af;
+      --info-soft: #e8efff;
+      --pending: #6b7280;
+      --pending-soft: #f1f3f5;
+      --shadow: 0 10px 28px rgba(19, 34, 59, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #102e6e 0%, #2353c4 58%, #4d78e8 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: 0 16px 36px rgba(16, 46, 110, 0.22);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #e9f0ff;
+      max-width: 760px;
+    }
+
+    .progress-box {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 93.3%;
+      background: linear-gradient(90deg, #5ef0b5, #a7f9d7);
+      border-radius: 999px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      color: var(--ink);
+    }
+
+    .stat-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search {
+      flex: 1 1 240px;
+      max-width: 320px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      background: var(--card);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(32, 82, 196, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .week-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge.pass { background: var(--good-soft); color: var(--good); }
+    .badge.done { background: var(--info-soft); color: var(--info); }
+    .badge.todo { background: var(--pending-soft); color: var(--pending); }
+
+    h2 {
+      margin: 3px 0 0;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .cmd {
+      background: #f6f8fc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #1f3252;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    details {
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    .files {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.84rem;
+    }
+
+    .files a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px dotted #b7c6de;
+    }
+
+    .files a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tag-type {
+      display: inline-block;
+      min-width: 68px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="eyebrow">Python Journey V2 · Trhung2010</span>
+      <h1>Tổng hợp bài làm &amp; kiểm thử Tuần 01–14</h1>
+      <p>
+        Trang tổng quan ngoại tuyến ghi nhận toàn bộ bài tập, practice labs và mini-project đã hoàn thành từ Tuần 01 đến Tuần 14, kèm kết quả kiểm tra tự động thực tế.
+      </p>
+      <div class="progress-box">
+        <div class="progress-head">
+          <span>Tiến độ chương trình (14 / 15 tuần)</span>
+          <span>93% · Còn Tuần 15 (Capstone)</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100">
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Thống kê kiểm thử">
+      <div class="stat">
+        <div class="stat-label">Phạm vi hoàn thành</div>
+        <div class="stat-value">14 / 15 tuần</div>
+        <div class="stat-sub">84 tệp mã nguồn đã hoàn thiện</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Self-check tự động</div>
+        <div class="stat-value">12 / 12 PASS</div>
+        <div class="stat-sub">Tuần 02–08 và Tuần 10–14</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Tuần 02 Core Grader</div>
+        <div class="stat-value">10.00 / 10</div>
+        <div class="stat-sub">10/10 tiêu chí · 24/24 bộ input</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">GitHub Actions CI</div>
+        <div class="stat-value">PASS (3.12 &amp; 3.14)</div>
+        <div class="stat-sub">Ruff &amp; verify_course.py đều đạt</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Lọc theo giai đoạn">
+        <button class="filter-btn active" data-stage="all">Tất cả (15)</button>
+        <button class="filter-btn" data-stage="1">Giai đoạn 1 · Tuần 01–03</button>
+        <button class="filter-btn" data-stage="2">Giai đoạn 2 · Tuần 04–09</button>
+        <button class="filter-btn" data-stage="3">Giai đoạn 3 · Tuần 10–14</button>
+        <button class="filter-btn" data-stage="4">Capstone · Tuần 15</button>
+      </div>
+      <input
+        id="search"
+        class="search"
+        type="search"
+        placeholder="Tìm theo tuần, chủ đề, tên file..."
+        aria-label="Tìm kiếm tuần học"
+      />
+    </div>
+
+    <main class="grid" id="weeks-grid">
+      <article class="card" data-stage="1">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 01 · Giai đoạn 1</div>
+            <h2>Environment, REPL, Terminal &amp; Hello Python</h2>
+          </div>
+          <span class="badge done">Đã hoàn thành (5 tệp)</span>
+        </div>
+        <p class="summary">Làm quen <code>print()</code>, phép toán cơ bản, <code>input()</code>, và vẽ khung ASCII Art từ tên người dùng.</p>
+        <div class="cmd">python weeks/week-01-hello-python/exercises/ex01_hello.py</div>
+        <details>
+          <summary>Xem 5 tệp bài làm &amp; tài liệu tuần</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-01-hello-python/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-01-hello-python/exercises/ex01_hello.py">ex01_hello.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-01-hello-python/exercises/ex02_calculator.py">ex02_calculator.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-01-hello-python/exercises/ex03_input.py">ex03_input.py</a></li>
+            <li><span class="tag-type">Mini-proj</span><a href="weeks/week-01-hello-python/mini-project/starter.py">starter.py</a></li>
+            <li><span class="tag-type">Mini-proj</span><a href="weeks/week-01-hello-python/mini-project/starter_basic.py">starter_basic.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="1">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 02 · Giai đoạn 1</div>
+            <h2>Variables, Types &amp; Input/Output</h2>
+          </div>
+          <span class="badge pass">PASS 3/3 · Core 10.00/10</span>
+        </div>
+        <p class="summary">Phân biệt <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, ép kiểu an toàn với <code>.isdigit()</code>, tính BMI, hình tròn, giảm giá.</p>
+        <div class="cmd">python -m assessment selfcheck --week 02 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 6 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-02-variables-types/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-02-variables-types/exercises/ex01_variables.py">ex01_variables.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-02-variables-types/exercises/ex02_type_conversion.py">ex02_type_conversion.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-02-variables-types/exercises/ex03_input_calc.py">ex03_input_calc.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-02-variables-types/practice/starter/lab01_profile.py">lab01_profile.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-02-variables-types/practice/starter/lab02_shop.py">lab02_shop.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-02-variables-types/practice/starter/lab03_ticket.py">lab03_ticket.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="1">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 03 · Giai đoạn 1</div>
+            <h2>Conditionals, Boolean &amp; Input Validation</h2>
+          </div>
+          <span class="badge pass">PASS (3/3)</span>
+        </div>
+        <p class="summary">Rẽ nhánh <code>if/elif/else</code> theo thứ tự đúng, toán tử logic <code>and/or/not</code>, guard input trước khi xử lý.</p>
+        <div class="cmd">python -m assessment selfcheck --week 03 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 6 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-03-conditionals/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-03-conditionals/exercises/ex01_if_else.py">ex01_if_else.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-03-conditionals/exercises/ex02_logical.py">ex02_logical.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-03-conditionals/exercises/ex03_nested.py">ex03_nested.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-03-conditionals/practice/starter/lab01_score.py">lab01_score.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-03-conditionals/practice/starter/lab02_entry.py">lab02_entry.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-03-conditionals/practice/starter/lab03_shipping.py">lab03_shipping.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="2">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 04 · Giai đoạn 2</div>
+            <h2>Strings, Text Processing &amp; Regex Mini-lab</h2>
+          </div>
+          <span class="badge pass">PASS (3/3)</span>
+        </div>
+        <p class="summary">Indexing/slicing, chuẩn hóa chuỗi bằng <code>strip/lower/split/join</code>, định dạng f-string, và kiểm tra mẫu bằng <code>re.fullmatch</code>.</p>
+        <div class="cmd">python -m assessment selfcheck --week 04 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 7 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-04-strings/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-04-strings/exercises/ex01_indexing.py">ex01_indexing.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-04-strings/exercises/ex02_methods.py">ex02_methods.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-04-strings/exercises/ex03_fstrings.py">ex03_fstrings.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-04-strings/exercises/ex04_regex_mini_lab.py">ex04_regex_mini_lab.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-04-strings/practice/starter/lab01_keyword.py">lab01_keyword.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-04-strings/practice/starter/lab02_word_counter.py">lab02_word_counter.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-04-strings/practice/starter/lab03_event_code.py">lab03_event_code.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="2">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 05 · Giai đoạn 2</div>
+            <h2>Lists, Tuples, Mutability &amp; Unpacking</h2>
+          </div>
+          <span class="badge pass">PASS (3/3)</span>
+        </div>
+        <p class="summary">CRUD trên <code>list</code>, slicing, phân biệt alias vs <code>.copy()</code>, packing/unpacking <code>tuple</code> và hoán đổi giá trị.</p>
+        <div class="cmd">python -m assessment selfcheck --week 05 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 6 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-05-lists-tuples/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-05-lists-tuples/exercises/ex01_lists.py">ex01_lists.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-05-lists-tuples/exercises/ex02_slicing.py">ex02_slicing.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-05-lists-tuples/exercises/ex03_tuples.py">ex03_tuples.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-05-lists-tuples/practice/starter/lab01_shopping_list.py">lab01_shopping_list.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-05-lists-tuples/practice/starter/lab02_alias_copy.py">lab02_alias_copy.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-05-lists-tuples/practice/starter/lab03_tuple.py">lab03_tuple.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="2">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 06 · Giai đoạn 2</div>
+            <h2>Loops, enumerate, zip &amp; Comprehensions</h2>
+          </div>
+          <span class="badge pass">PASS (3/3)</span>
+        </div>
+        <p class="summary">Vòng lặp <code>for</code>, <code>while</code>, điều khiển luồng với <code>break/continue</code>, <code>enumerate()</code>, <code>zip(..., strict=True)</code> và list comprehension.</p>
+        <div class="cmd">python -m assessment selfcheck --week 06 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 6 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-06-loops/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-06-loops/exercises/ex01_for_loop.py">ex01_for_loop.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-06-loops/exercises/ex02_while_loop.py">ex02_while_loop.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-06-loops/exercises/ex03_patterns.py">ex03_patterns.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-06-loops/practice/starter/lab01_numbered_scores.py">lab01_numbered_scores.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-06-loops/practice/starter/lab02_safe_countdown.py">lab02_safe_countdown.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-06-loops/practice/starter/lab03_filter_squares.py">lab03_filter_squares.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="2">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 07 · Giai đoạn 2</div>
+            <h2>Functions, Decomposition, Scope &amp; Type Hints</h2>
+          </div>
+          <span class="badge pass">PASS (4/4)</span>
+        </div>
+        <p class="summary">Tách bài toán thành các hàm nhỏ có <code>return</code>, tránh biến global, kiểm tra kiểu runtime (tránh lọt <code>bool</code> thay cho <code>int</code>).</p>
+        <div class="cmd">python -m assessment selfcheck --week 07 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 8 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-07-functions/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-07-functions/exercises/ex01_basic_func.py">ex01_basic_func.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-07-functions/exercises/ex02_params.py">ex02_params.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-07-functions/exercises/ex03_scope.py">ex03_scope.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-07-functions/exercises/ex04_decision_function.py">ex04_decision_function.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-07-functions/practice/starter/lab01_return_total.py">lab01_return_total.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-07-functions/practice/starter/lab02_decomposition.py">lab02_decomposition.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-07-functions/practice/starter/lab03_scope_notes.py">lab03_scope_notes.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-07-functions/practice/starter/lab04_decision_validation.py">lab04_decision_validation.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="2">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 08 · Giai đoạn 2</div>
+            <h2>Dictionaries, Sets, Nested Data &amp; Modeling</h2>
+          </div>
+          <span class="badge pass">PASS (4/4)</span>
+        </div>
+        <p class="summary">Đếm tần suất bằng dict, bảo toàn dữ liệu gốc với <code>.copy()</code>, xử lý dữ liệu lồng nhau, phép toán <code>set</code> và heuristic trạng thái Bot.</p>
+        <div class="cmd">python -m assessment selfcheck --week 08 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 8 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-08-dicts-sets/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-08-dicts-sets/exercises/ex01_dicts.py">ex01_dicts.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-08-dicts-sets/exercises/ex02_nested_dicts.py">ex02_nested_dicts.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-08-dicts-sets/exercises/ex03_sets.py">ex03_sets.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-08-dicts-sets/exercises/ex04_bot_state_heuristic.py">ex04_bot_state_heuristic.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-08-dicts-sets/practice/starter/lab01_dict_frequency.py">lab01_dict_frequency.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-08-dicts-sets/practice/starter/lab02_nested_learner.py">lab02_nested_learner.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-08-dicts-sets/practice/starter/lab03_set_skills.py">lab03_set_skills.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-08-dicts-sets/practice/starter/lab04_state_decision.py">lab04_state_decision.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="2">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 09 · Giữa kỳ</div>
+            <h2>Midterm Project (Student Manager &amp; Bot V1)</h2>
+          </div>
+          <span class="badge done">Đã hoàn thành starter (2 tệp)</span>
+        </div>
+        <p class="summary">Hoàn thành cả hai track khởi đầu: tính điểm trung bình, xếp loại và tìm sinh viên; cùng luật quyết định và giải thích cho Bot V1.</p>
+        <div class="cmd">python weeks/week-09-midterm-project/starter/vuacoc_bot_v1.py</div>
+        <details>
+          <summary>Xem 2 tệp bài làm giữa kỳ</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-09-midterm-project/README.md">README.md</a></li>
+            <li><span class="tag-type">Starter</span><a href="weeks/week-09-midterm-project/starter/student_manager.py">student_manager.py</a></li>
+            <li><span class="tag-type">Starter</span><a href="weeks/week-09-midterm-project/starter/vuacoc_bot_v1.py">vuacoc_bot_v1.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="3">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 10 · Giai đoạn 3</div>
+            <h2>Files, pathlib, CSV &amp; JSON</h2>
+          </div>
+          <span class="badge pass">PASS (3/3)</span>
+        </div>
+        <p class="summary">Đọc/ghi file UTF-8 bằng <code>pathlib</code> và context manager, validate schema CSV bằng <code>DictReader/DictWriter</code>, đọc/ghi JSON replay an toàn.</p>
+        <div class="cmd">python -m assessment selfcheck --week 10 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 6 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-10-files-io/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-10-files-io/exercises/ex01_read_write.py">ex01_read_write.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-10-files-io/exercises/ex02_csv_data.py">ex02_csv_data.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-10-files-io/exercises/ex03_json_data.py">ex03_json_data.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-10-files-io/practice/starter/lab01_text_notes.py">lab01_text_notes.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-10-files-io/practice/starter/lab02_csv_scores.py">lab02_csv_scores.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-10-files-io/practice/starter/lab03_json_replay.py">lab03_json_replay.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="3">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 11 · Giai đoạn 3</div>
+            <h2>Exceptions, Tracebacks &amp; Defensive Coding</h2>
+          </div>
+          <span class="badge pass">PASS (4/4)</span>
+        </div>
+        <p class="summary">Bắt đúng ngoại lệ cụ thể (không dùng bare <code>except:</code>), tách luồng <code>try/except/else/finally</code>, ném <code>ValueError</code> mang ngữ cảnh.</p>
+        <div class="cmd">python -m assessment selfcheck --week 11 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 8 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-11-exceptions/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-11-exceptions/exercises/ex01_try_except.py">ex01_try_except.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-11-exceptions/exercises/ex02_multiple.py">ex02_multiple.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-11-exceptions/exercises/ex03_custom.py">ex03_custom.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-11-exceptions/exercises/ex04_else_finally.py">ex04_else_finally.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-11-exceptions/practice/starter/lab01_parse_number.py">lab01_parse_number.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-11-exceptions/practice/starter/lab02_read_score.py">lab02_read_score.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-11-exceptions/practice/starter/lab03_validate_action.py">lab03_validate_action.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-11-exceptions/practice/starter/lab04_else_finally.py">lab04_else_finally.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="3">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 12 · Giai đoạn 3</div>
+            <h2>Testing with pytest &amp; Mutation Check</h2>
+          </div>
+          <span class="badge pass">PASS (4/4 mutation)</span>
+        </div>
+        <p class="summary">Viết 4 kiểm thử Arrange–Act–Assert bao gồm normal case, edge case tại đích, invalid turn (<code>pytest.raises</code>) và lỗi hồi quy đi sai hướng.</p>
+        <div class="cmd">python -m assessment selfcheck --week 12 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem tệp bài tập kiểm thử</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-12-testing-pytest/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-12-testing-pytest/exercises/test_decision_starter.py">test_decision_starter.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="3">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 13 · Giai đoạn 3</div>
+            <h2>Modules, Packages, CLI &amp; HTTP/Adapter</h2>
+          </div>
+          <span class="badge pass">PASS (4/4)</span>
+        </div>
+        <p class="summary">Tổ chức import nhiều module với <code>if __name__ == "__main__":</code>, viết CLI <code>argparse</code>, đọc JSON response giả lập và validate qua adapter.</p>
+        <div class="cmd">python -m assessment selfcheck --week 13 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 8 tệp bài làm &amp; practice</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-13-modules-cli-api/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-13-modules-cli-api/exercises/ex01_modules.py">ex01_modules.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-13-modules-cli-api/exercises/ex02_cli.py">ex02_cli.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-13-modules-cli-api/exercises/ex03_http.py">ex03_http.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-13-modules-cli-api/exercises/ex04_adapter.py">ex04_adapter.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-13-modules-cli-api/practice/starter/lab01_module.py">lab01_module.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-13-modules-cli-api/practice/starter/lab02_cli.py">lab02_cli.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-13-modules-cli-api/practice/starter/lab03_http.py">lab03_http.py</a></li>
+            <li><span class="tag-type">Practice</span><a href="weeks/week-13-modules-cli-api/practice/starter/lab04_adapter.py">lab04_adapter.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="3">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 14 · Giai đoạn 3</div>
+            <h2>OOP Essentials, Composition &amp; Inheritance</h2>
+          </div>
+          <span class="badge pass">PASS (15/15)</span>
+        </div>
+        <p class="summary">Thiết kế <code>Progress</code>, đổi chiến lược cho <code>Bot</code> qua composition, kế thừa <code>Dog(Animal)</code>, lớp <code>DienThoai</code> và mini-project đa module.</p>
+        <div class="cmd">python -m assessment selfcheck --week 14 --acknowledge-local-code</div>
+        <details>
+          <summary>Xem 7 tệp bài làm &amp; mini-project</summary>
+          <ul class="files">
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-14-oop-essentials/README.md">README.md</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-14-oop-essentials/exercises/ex01_classes.py">ex01_classes.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-14-oop-essentials/exercises/ex02_composition.py">ex02_composition.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-14-oop-essentials/exercises/ex03_inheritance.py">ex03_inheritance.py</a></li>
+            <li><span class="tag-type">Exercise</span><a href="weeks/week-14-oop-essentials/exercises/ex04_dien_thoai.py">ex04_dien_thoai.py</a></li>
+            <li><span class="tag-type">Mini-proj</span><a href="weeks/week-14-oop-essentials/mini-project/bot.py">bot.py</a></li>
+            <li><span class="tag-type">Mini-proj</span><a href="weeks/week-14-oop-essentials/mini-project/strategies.py">strategies.py</a></li>
+            <li><span class="tag-type">Mini-proj</span><a href="weeks/week-14-oop-essentials/mini-project/main.py">main.py</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card" data-stage="4">
+        <div class="card-top">
+          <div>
+            <div class="week-num">Tuần 15 · Tổng kết</div>
+            <h2>Capstone Project, Tests &amp; Defense</h2>
+          </div>
+          <span class="badge todo">Chưa thực hiện</span>
+        </div>
+        <p class="summary">Bước tiếp theo: chọn đề tài capstone theo <a href="FINAL_PROJECT.md">FINAL_PROJECT.md</a>, viết tối thiểu 4 chức năng, tests, README và tài liệu <code>AI_USAGE.md</code>.</p>
+        <div class="cmd">python -m assessment selfcheck --week 15 --project &lt;path&gt; --acknowledge-local-code</div>
+        <details>
+          <summary>Xem tài liệu hướng dẫn Capstone</summary>
+          <ul class="files">
+            <li><span class="tag-type">Spec</span><a href="FINAL_PROJECT.md">FINAL_PROJECT.md</a></li>
+            <li><span class="tag-type">Hướng dẫn</span><a href="weeks/week-15-capstone-project/README.md">weeks/week-15-capstone-project/README.md</a></li>
+          </ul>
+        </details>
+      </article>
+    </main>
+
+    <footer class="footer">
+      Python Journey V2 · Lưu ý: kết quả tự kiểm tự động chỉ phản ánh phạm vi bài làm được máy kiểm tra, không thay thế đánh giá chính thức của giảng viên (<a href="assessment/STUDENT-PORTAL.md">Cổng tự kiểm toàn khóa</a>).
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("search");
+    const cards = document.querySelectorAll(".card");
+    let activeStage = "all";
+
+    function applyFilter() {
+      const query = searchInput.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const matchStage = activeStage === "all" || card.dataset.stage === activeStage;
+        const matchText = !query || card.textContent.toLowerCase().includes(query);
+        card.classList.toggle("hidden", !(matchStage && matchText));
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeStage = btn.dataset.stage;
+        applyFilter();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilter);
+  </script>
+</body>
+</html>
